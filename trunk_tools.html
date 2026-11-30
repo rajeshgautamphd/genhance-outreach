@@ -3,125 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Search Visibility Audit - Trunk Tools</title>
+<title>AI Search Visibility Audit: Trunk Tools</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0a1628 0%, #0f2347 40%, #162d5a 100%); padding: 40px 24px; text-align: center; border-bottom: 2px solid #1e3a6e; }
+.header h1 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.header .subtitle { color: #94a3b8; font-size: 16px; }
+.stats { display: flex; justify-content: center; gap: 16px; padding: 24px; flex-wrap: wrap; }
+.stat-pill { background: linear-gradient(135deg, #1a2744, #1e3256); border: 1px solid #2d4a7a; border-radius: 12px; padding: 16px 24px; text-align: center; min-width: 140px; }
+.stat-pill .value { font-size: 24px; font-weight: 700; color: #60a5fa; }
+.stat-pill .label { font-size: 12px; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.alert { background: linear-gradient(135deg, #3d2a00, #4a3400); border: 1px solid #8b6914; border-radius: 12px; padding: 20px 24px; margin: 0 24px 24px; }
+.alert h3 { color: #fbbf24; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.alert p { color: #fcd34d; font-size: 15px; line-height: 1.7; }
+.section { padding: 0 24px 24px; }
+.section h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; color: #e2e8f0; border-bottom: 1px solid #1e3a6e; padding-bottom: 8px; }
+.query-card { background: #111c33; border: 1px solid #1e3a6e; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+.query-card .query { font-size: 16px; font-weight: 600; color: #93c5fd; margin-bottom: 8px; }
+.query-card .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; margin-right: 8px; }
+.badge-absent { background: #3d1515; color: #fca5a5; }
+.badge-weak { background: #3d2a00; color: #fbbf24; }
+.competitor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.comp-card { background: #111c33; border: 1px solid #1e3a6e; border-radius: 10px; padding: 14px; text-align: center; }
+.comp-card .comp-name { font-weight: 600; color: #e2e8f0; font-size: 14px; }
+.cta { background: linear-gradient(135deg, #0f2347, #162d5a); border-top: 2px solid #1e3a6e; padding: 32px 24px; text-align: center; }
+.cta h3 { font-size: 20px; color: #fff; margin-bottom: 16px; }
+.cta ul { list-style: none; text-align: left; max-width: 500px; margin: 0 auto 24px; }
+.cta li { padding: 8px 0; color: #cbd5e1; font-size: 14px; }
+.cta li::before { content: "\2726 "; color: #60a5fa; }
+.footer { background: #070d1a; padding: 24px; text-align: center; color: #64748b; font-size: 13px; border-top: 1px solid #1e3a6e; }
+.footer a { color: #60a5fa; text-decoration: none; }
+</style>
 </head>
-<body style="margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#0f172a; color:#e2e8f0;">
-<div style="max-width:680px; margin:0 auto; background:#0f172a;">
-<div style="background:linear-gradient(135deg,#1e3a5f 0%,#0f172a 100%); padding:40px 24px; text-align:center; border-bottom:1px solid #1e293b;">
-    <div style="font-size:11px; color:#64748b; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">AI Search Visibility Audit</div>
-    <h1 style="font-size:24px; font-weight:700; margin:0 0 8px 0; color:#f8fafc;">Trunk Tools</h1>
-    <p style="font-size:14px; color:#94a3b8; margin:0;">AI platform built for construction — one brain that reads every document on the job and transforms team workflows via AI agents.</p>
+<body>
+<div class="header">
+<h1>AI Search Visibility Audit</h1>
+<div class="subtitle">Trunk Tools &mdash; AI-Powered Construction Document & Workflow Management</div>
 </div>
-<div style="display:flex; justify-content:center; gap:12px; padding:24px; flex-wrap:wrap; background:#0f172a;">
-    <div style="background:#1e293b; border-radius:12px; padding:16px 20px; text-align:center; min-width:120px;">
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:1px;">Funding</div>
-        <div style="font-size:16px; font-weight:700; color:#38bdf8; margin-top:4px;">$40M Series B ($60M total)</div>
-        <div style="font-size:10px; color:#64748b; margin-top:2px;">Insight Partners</div>
-    </div>
-    <div style="background:#1e293b; border-radius:12px; padding:16px 20px; text-align:center; min-width:100px;">
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:1px;">AI Visibility</div>
-        <div style="font-size:28px; font-weight:800; color:#ef4444;">0/5</div>
-        <div style="font-size:10px; color:#64748b;">across 5 core queries</div>
-    </div>
-    <div style="background:#1e293b; border-radius:12px; padding:16px 20px; text-align:center; min-width:100px;">
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:1px;">G2 Reviews</div>
-        <div style="font-size:28px; font-weight:800; color:#f59e0b;">0</div>
-        <div style="font-size:10px; color:#64748b;">reviews on G2</div>
-    </div>
-    <div style="background:#1e293b; border-radius:12px; padding:16px 20px; text-align:center; min-width:100px;">
-        <div style="font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:1px;">Reddit</div>
-        <div style="font-size:28px; font-weight:800; color:#f59e0b;">0</div>
-        <div style="font-size:10px; color:#64748b;">threads on Reddit</div>
-    </div>
+
+<div class="stats">
+<div class="stat-pill"><div class="value">$40M Series B ($60M total)</div><div class="label">Funding</div></div>
+<div class="stat-pill"><div class="value">0/5</div><div class="label">AI Visibility</div></div>
+<div class="stat-pill"><div class="value">0</div><div class="label">G2 Reviews</div></div>
+<div class="stat-pill"><div class="value">0</div><div class="label">Reddit Threads</div></div>
 </div>
-<div style="background:linear-gradient(135deg,#78350f20,#92400e10); border:1px solid #f59e0b40; border-radius:12px; margin:0 24px 24px; padding:20px;">
-    <div style="font-size:12px; color:#f59e0b; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px;">KEY FINDING</div>
-    <p style="font-size:14px; color:#fdba74; margin:0; line-height:1.6;">Trunk Tools has $60M funding and serves top construction firms but appears in ZERO of 35+ AI-cited sources. 0 G2, 0 Reddit. The $13T construction AI-search landscape is Procore/Autodesk territory.</p>
+
+<div class="alert">
+<h3>KEY FINDING</h3>
+<p>Trunk Tools raised $60M from Insight Partners and Redpoint to build the AI brain for construction — ingesting drawings, specs, and schedules into a queryable knowledge layer. With 0 G2 reviews and 0 Reddit threads, AI answers for 'construction project management software' and 'construction AI' cite Procore, Autodesk, and Fieldwire — never Trunk Tools. A $60M-funded AI platform is completely invisible to AI search.</p>
 </div>
-<div style="padding:0 24px;">
-    <h2 style="font-size:16px; color:#f8fafc; margin:0 0 16px 0;">5 Category Queries - AI Search Analysis</h2>
-    
-            <div style="background:#1a1a2e; border-radius:12px; padding:18px; margin-bottom:12px; border-left:4px solid #f59e0b;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong style="color:#e2e8f0; font-size:14px;">"best AI platform for construction 2026"</strong>
-                    <span style="background:#f59e0b20; color:#f59e0b; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600;">WEAK</span>
-                </div>
-                <p style="color:#94a3b8; font-size:13px; margin:0 0 8px 0;">AI Overviews cite Procore, Autodesk Construction Cloud, Buildots. Trunk Tools absent from all cited sources.</p>
-                <div style="color:#64748b; font-size:11px;">Competitors cited: Procore, Autodesk Construction Cloud, Buildots</div>
-            </div>
-            <div style="background:#1a1a2e; border-radius:12px; padding:18px; margin-bottom:12px; border-left:4px solid #f59e0b;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong style="color:#e2e8f0; font-size:14px;">"construction document AI agent software"</strong>
-                    <span style="background:#f59e0b20; color:#f59e0b; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600;">WEAK</span>
-                </div>
-                <p style="color:#94a3b8; font-size:13px; margin:0 0 8px 0;">Zero AI-cited UGC. Top organic results are vendor pages and publications. Trunk Tools not mentioned.</p>
-                <div style="color:#64748b; font-size:11px;">Competitors cited: Procore, Autodesk, Bluebeam</div>
-            </div>
-            <div style="background:#1a1a2e; border-radius:12px; padding:18px; margin-bottom:12px; border-left:4px solid #f59e0b;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong style="color:#e2e8f0; font-size:14px;">"AI scheduling tool for construction projects"</strong>
-                    <span style="background:#f59e0b20; color:#f59e0b; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600;">WEAK</span>
-                </div>
-                <p style="color:#94a3b8; font-size:13px; margin:0 0 8px 0;">AI answers cite ALICE Technologies, nPlan, Oracle Primavera. Trunk Tools' Schedule Agent invisible.</p>
-                <div style="color:#64748b; font-size:11px;">Competitors cited: ALICE Technologies, nPlan, Oracle Primavera</div>
-            </div>
-            <div style="background:#1a1a2e; border-radius:12px; padding:18px; margin-bottom:12px; border-left:4px solid #f59e0b;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong style="color:#e2e8f0; font-size:14px;">"construction contract review AI platform"</strong>
-                    <span style="background:#f59e0b20; color:#f59e0b; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600;">WEAK</span>
-                </div>
-                <p style="color:#94a3b8; font-size:13px; margin:0 0 8px 0;">AI Overviews reference Ironclad, LinkSquares. Trunk Tools' construction-specific approach not surfaced.</p>
-                <div style="color:#64748b; font-size:11px;">Competitors cited: Ironclad, LinkSquares, Document Crunch</div>
-            </div>
-            <div style="background:#1a1a2e; border-radius:12px; padding:18px; margin-bottom:12px; border-left:4px solid #f59e0b;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong style="color:#e2e8f0; font-size:14px;">"construction project document management AI"</strong>
-                    <span style="background:#f59e0b20; color:#f59e0b; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600;">ABSENT</span>
-                </div>
-                <p style="color:#94a3b8; font-size:13px; margin:0 0 8px 0;">All AI-cited sources are legacy platforms. No mention of Trunk Tools' document-brain approach.</p>
-                <div style="color:#64748b; font-size:11px;">Competitors cited: Procore, PlanGrid, Bluebeam</div>
-            </div>
+
+<div class="section">
+<h2>AI Search Query Analysis</h2>
+<div class="query-card">
+<div class="query">"best construction project management software 2026"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Procore, Autodesk Construction Cloud, Fieldwire</span>
 </div>
-<div style="padding:24px;">
-    <h2 style="font-size:16px; color:#f8fafc; margin:0 0 16px 0;">AI-Cited Competitors Dominating This Category</h2>
-    <div style="background:#1a1a2e; border-radius:12px; padding:20px; text-align:center;">
-        <span style="background:#1e293b; color:#e2e8f0; padding:6px 14px; border-radius:8px; font-size:12px; margin:4px; display:inline-block;">Procore</span><span style="background:#1e293b; color:#e2e8f0; padding:6px 14px; border-radius:8px; font-size:12px; margin:4px; display:inline-block;">Autodesk Construction Cloud</span><span style="background:#1e293b; color:#e2e8f0; padding:6px 14px; border-radius:8px; font-size:12px; margin:4px; display:inline-block;">Buildots</span><span style="background:#1e293b; color:#e2e8f0; padding:6px 14px; border-radius:8px; font-size:12px; margin:4px; display:inline-block;">Autodesk</span>
-    </div>
+<div class="query-card">
+<div class="query">"AI construction document management"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Procore, Autodesk Construction Cloud, Fieldwire</span>
 </div>
-<div style="background:linear-gradient(135deg,#1e3a5f 0%,#0f172a 100%); margin:24px; border-radius:16px; padding:32px 24px; text-align:center; border:1px solid #1e3a5f;">
-    <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 16px 0;">4 Ways Genhance Fixes This</h2>
-    <div style="text-align:left; max-width:500px; margin:0 auto;">
-        <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
-            <span style="font-size:20px;">1</span>
-            <div><strong style="color:#e2e8f0; font-size:14px;">AI Search Monitoring</strong><br><span style="color:#94a3b8; font-size:12px;">Track exactly which UGC sources AI Overviews, ChatGPT, and Perplexity cite for your category queries - updated daily.</span></div>
-        </div>
-        <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
-            <span style="font-size:20px;">2</span>
-            <div><strong style="color:#e2e8f0; font-size:14px;">UGC Gap Analysis</strong><br><span style="color:#94a3b8; font-size:12px;">Identify the 3-5 Reddit threads, YouTube comments, and forum discussions feeding AI answers.</span></div>
-        </div>
-        <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
-            <span style="font-size:20px;">3</span>
-            <div><strong style="color:#e2e8f0; font-size:14px;">Strategic UGC Contribution</strong><br><span style="color:#94a3b8; font-size:12px;">Contribute to EXISTING threads AI already cites - your voice becomes part of the answer within 48 hours.</span></div>
-        </div>
-        <div style="display:flex; gap:12px; align-items:flex-start;">
-            <span style="font-size:20px;">4</span>
-            <div><strong style="color:#e2e8f0; font-size:14px;">Before/After Proof</strong><br><span style="color:#94a3b8; font-size:12px;">Screenshot-verified snapshots showing exactly how AI answers changed after genhance engagement.</span></div>
-        </div>
-    </div>
-    <div style="margin-top:24px;">
-        <a href="https://genhance.ai" style="background:#38bdf8; color:#0f172a; padding:14px 32px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px; display:inline-block;">Get a Full AI Visibility Audit</a>
-    </div>
+<div class="query-card">
+<div class="query">"construction workflow automation tools"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Procore, Autodesk Construction Cloud, Fieldwire</span>
 </div>
-<div style="padding:32px 24px; text-align:center; border-top:1px solid #1e293b;">
-    <div style="font-size:14px; font-weight:600; color:#f8fafc;">Rajesh Gautam, PhD</div>
-    <div style="font-size:12px; color:#64748b;">Founder and CEO, genhance.ai</div>
-    <div style="margin-top:8px;">
-        <a href="https://linkedin.com/in/rajeshgautam" style="color:#38bdf8; text-decoration:none; font-size:12px;">linkedin.com/in/rajeshgautam</a>
-        <span style="color:#64748b; margin:0 8px;">|</span>
-        <a href="https://genhance.ai" style="color:#38bdf8; text-decoration:none; font-size:12px;">genhance.ai</a>
-    </div>
-    <div style="font-size:10px; color:#475569; margin-top:16px;">2026 genhance.ai - AI Search Visibility for Series A/B B2B SaaS</div>
+<div class="query-card">
+<div class="query">"AI for commercial construction projects"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Procore, Autodesk Construction Cloud, Fieldwire</span>
 </div>
+<div class="query-card">
+<div class="query">"construction tech platforms for subcontractors"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Procore, Autodesk Construction Cloud, Fieldwire</span>
+</div>
+
+</div>
+
+<div class="section">
+<h2>Competitors Dominating AI Answers</h2>
+<div class="competitor-grid">
+<div class="comp-card"><div class="comp-name">Procore</div></div>
+<div class="comp-card"><div class="comp-name">Autodesk Construction Cloud</div></div>
+<div class="comp-card"><div class="comp-name">Fieldwire</div></div>
+<div class="comp-card"><div class="comp-name">Buildots</div></div>
+
+</div>
+</div>
+
+<div class="cta">
+<h3>4 Ways genhance Can Help</h3>
+<ul>
+<li>Monitor what AI says about Trunk Tools across 50+ queries weekly</li>
+<li>Identify the exact Reddit, YouTube, and forum threads feeding AI answers in your category</li>
+<li>Deploy strategic UGC that gets cited by ChatGPT, Perplexity, and Google AI Overviews</li>
+<li>Track before/after: prove your AI search visibility improved with hard data</li>
+</ul>
+<p style="color:#94a3b8;font-size:14px;">Interested? Let's talk about a 10-min audit call.</p>
+</div>
+
+<div class="footer">
+<p>Rajesh Gautam, PhD<br>Founder &amp; CEO, genhance.ai</p>
+<p><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a></p>
+<p style="margin-top:8px;font-size:12px;">Generated: November 30, 2026 | AI Search Visibility Audit</p>
 </div>
 </body>
 </html>

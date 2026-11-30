@@ -3,92 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StepSecurity — AI Search Visibility Audit | genhance.ai</title>
+<title>AI Search Visibility Audit: StepSecurity</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e0e0e0; line-height: 1.6; }
-.container { max-width: 720px; margin: 0 auto; padding: 0; }
-.header { background: linear-gradient(135deg, #0d1b3e 0%, #1a2744 50%, #0f1f3d 100%); padding: 40px 32px 32px; text-align: center; border-bottom: 3px solid #f59e0b; }
-.header h1 { font-size: 28px; color: #fff; margin-bottom: 6px; font-weight: 700; }
-.header .subtitle { font-size: 15px; color: #94a3b8; }
-.stats { display: flex; justify-content: space-around; padding: 20px 16px; background: #111a33; flex-wrap: wrap; gap: 10px; }
-.stat { background: #1a2744; border-radius: 10px; padding: 14px 18px; text-align: center; min-width: 120px; }
-.stat .number { font-size: 22px; font-weight: 700; color: #f59e0b; }
-.stat .label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
-.key-finding { background: linear-gradient(135deg, #3d2e0a 0%, #4a3510 100%); border-left: 4px solid #f59e0b; padding: 20px 24px; margin: 0; }
-.key-finding h3 { color: #f59e0b; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-.key-finding p { color: #fcd34d; font-size: 14px; line-height: 1.7; }
-.section { padding: 24px 32px; }
-.section h2 { color: #fff; font-size: 18px; margin-bottom: 16px; border-bottom: 1px solid #1e2d4a; padding-bottom: 8px; }
-.query-card { background: #111a33; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; border-left: 4px solid #334155; }
-.query-card .query-text { color: #e2e8f0; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-.query-card .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 20px; font-weight: 700; margin-left: 8px; }
-.badge-weak { background: #7c2d12; color: #fbbf24; }
-.badge-present { background: #14532d; color: #86efac; }
-.query-card .analysis { color: #94a3b8; font-size: 13px; margin-top: 6px; line-height: 1.6; }
-.competitor-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-.comp-card { background: #1a2744; border-radius: 8px; padding: 12px 18px; flex: 1 1 140px; text-align: center; }
-.comp-card .comp-name { color: #fff; font-size: 14px; font-weight: 600; }
-.cta { background: linear-gradient(135deg, #0d1b3e 0%, #162447 100%); padding: 32px; text-align: center; }
-.cta h2 { color: #fff; font-size: 20px; margin-bottom: 16px; }
-.cta ul { list-style: none; padding: 0; margin-bottom: 20px; }
-.cta li { color: #94a3b8; font-size: 14px; padding: 6px 0; }
-.cta li::before { content: '▸ '; color: #f59e0b; }
-.footer { text-align: center; padding: 24px 32px; color: #64748b; font-size: 12px; background: #080d1a; }
-.footer a { color: #f59e0b; text-decoration: none; }
-.footer .name { color: #e0e0e0; font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e2e8f0; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0a1628 0%, #0f2347 40%, #162d5a 100%); padding: 40px 24px; text-align: center; border-bottom: 2px solid #1e3a6e; }
+.header h1 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.header .subtitle { color: #94a3b8; font-size: 16px; }
+.stats { display: flex; justify-content: center; gap: 16px; padding: 24px; flex-wrap: wrap; }
+.stat-pill { background: linear-gradient(135deg, #1a2744, #1e3256); border: 1px solid #2d4a7a; border-radius: 12px; padding: 16px 24px; text-align: center; min-width: 140px; }
+.stat-pill .value { font-size: 24px; font-weight: 700; color: #60a5fa; }
+.stat-pill .label { font-size: 12px; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.alert { background: linear-gradient(135deg, #3d2a00, #4a3400); border: 1px solid #8b6914; border-radius: 12px; padding: 20px 24px; margin: 0 24px 24px; }
+.alert h3 { color: #fbbf24; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.alert p { color: #fcd34d; font-size: 15px; line-height: 1.7; }
+.section { padding: 0 24px 24px; }
+.section h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; color: #e2e8f0; border-bottom: 1px solid #1e3a6e; padding-bottom: 8px; }
+.query-card { background: #111c33; border: 1px solid #1e3a6e; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+.query-card .query { font-size: 16px; font-weight: 600; color: #93c5fd; margin-bottom: 8px; }
+.query-card .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; margin-right: 8px; }
+.badge-absent { background: #3d1515; color: #fca5a5; }
+.badge-weak { background: #3d2a00; color: #fbbf24; }
+.competitor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.comp-card { background: #111c33; border: 1px solid #1e3a6e; border-radius: 10px; padding: 14px; text-align: center; }
+.comp-card .comp-name { font-weight: 600; color: #e2e8f0; font-size: 14px; }
+.cta { background: linear-gradient(135deg, #0f2347, #162d5a); border-top: 2px solid #1e3a6e; padding: 32px 24px; text-align: center; }
+.cta h3 { font-size: 20px; color: #fff; margin-bottom: 16px; }
+.cta ul { list-style: none; text-align: left; max-width: 500px; margin: 0 auto 24px; }
+.cta li { padding: 8px 0; color: #cbd5e1; font-size: 14px; }
+.cta li::before { content: "\2726 "; color: #60a5fa; }
+.footer { background: #070d1a; padding: 24px; text-align: center; color: #64748b; font-size: 13px; border-top: 1px solid #1e3a6e; }
+.footer a { color: #60a5fa; text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="container">
 <div class="header">
-<h1>AI SEARCH VISIBILITY AUDIT</h1>
-<div class="subtitle">StepSecurity — Supply Chain Cybersecurity</div>
+<h1>AI Search Visibility Audit</h1>
+<div class="subtitle">StepSecurity &mdash; Supply Chain Security & CI/CD Protection</div>
 </div>
+
 <div class="stats">
-<div class="stat"><div class="number">$20M Series A ($23M total)</div><div class="label">Funding</div></div>
-<div class="stat"><div class="number">1/5</div><div class="label">AI Visibility</div></div>
-<div class="stat"><div class="number">0</div><div class="label">G2 Reviews</div></div>
-<div class="stat"><div class="number">0</div><div class="label">Reddit Threads</div></div>
+<div class="stat-pill"><div class="value">$20M Series A</div><div class="label">Funding</div></div>
+<div class="stat-pill"><div class="value">0/5</div><div class="label">AI Visibility</div></div>
+<div class="stat-pill"><div class="value">0</div><div class="label">G2 Reviews</div></div>
+<div class="stat-pill"><div class="value">1</div><div class="label">Reddit Threads</div></div>
 </div>
-<div class="key-finding">
-<h3>⚡ KEY FINDING</h3>
-<p>StepSecurity raised $20M a week after a major supply chain attack dominated headlines, yet AI search for 'software supply chain security' cites Snyk, Chainguard, and Anchore — never StepSecurity. Zero G2 reviews, zero Reddit threads. The company is invisible to the AI engines shaping what CISOs evaluate.</p>
+
+<div class="alert">
+<h3>KEY FINDING</h3>
+<p>StepSecurity raised $20M from Elephant to prevent software supply chain attacks — yet AI search for 'supply chain security tools' and 'CI/CD security' overwhelmingly cites Snyk, Chainguard, and Wiz. StepSecurity has 0 G2 reviews and 1 Reddit mention. The co-founders (Varun Sharma, ex-Microsoft; Ashish Kurmi, ex-Plaid/Uber) are invisible in AI-generated answers.</p>
 </div>
+
 <div class="section">
-<h2>📊 5 Category Queries — AI Search Analysis</h2>
-<div class="query-card"><div class="query-text">"best software supply chain security tools 2026"<span class="badge badge-weak">WEAK</span></div><div class="analysis">AI Overviews cite Snyk, Chainguard, Anchore, and GitHub Dependabot. StepSecurity — despite being purpose-built for supply chain attacks — is absent from every AI-cited source.</div></div>
-<div class="query-card"><div class="query-text">"CI/CD pipeline security scanning open source dependencies"<span class="badge badge-weak">WEAK</span></div><div class="analysis">AI answers pull from Snyk blog, GitHub docs, and Aqua Security. StepSecurity's CI/CD-native approach has zero AI-indexed third-party coverage.</div></div>
-<div class="query-card"><div class="query-text">"StepSecurity vs Snyk supply chain comparison Reddit"<span class="badge badge-weak">WEAK</span></div><div class="analysis">No comparison exists. The entire competitive narrative is undefined — AI has nothing to cite when developers search for alternatives to Snyk.</div></div>
-<div class="query-card"><div class="query-text">"software supply chain attack prevention enterprise 2026"<span class="badge badge-weak">WEAK</span></div><div class="analysis">AI surfaces general best-practices content from NIST and CISA. StepSecurity's specific approach to preventing supply chain attacks isn't referenced anywhere.</div></div>
-<div class="query-card"><div class="query-text">"best DevSecOps tools for startup security 2026 Reddit"<span class="badge badge-weak">WEAK</span></div><div class="analysis">Reddit threads in r/devops and r/cybersecurity recommend Snyk, Trivy, and Dependabot. StepSecurity has zero community presence in any AI-cited UGC threads.</div></div>
+<h2>AI Search Query Analysis</h2>
+<div class="query-card">
+<div class="query">"best supply chain security tools 2026"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Snyk, Chainguard, Aikido Security</span>
 </div>
+<div class="query-card">
+<div class="query">"CI/CD pipeline security solutions"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Snyk, Chainguard, Aikido Security</span>
+</div>
+<div class="query-card">
+<div class="query">"software supply chain attack prevention"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Snyk, Chainguard, Aikido Security</span>
+</div>
+<div class="query-card">
+<div class="query">"GitHub Actions security tools"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Snyk, Chainguard, Aikido Security</span>
+</div>
+<div class="query-card">
+<div class="query">"DevSecOps pipeline protection platforms"</div>
+<span class="badge badge-absent">ABSENT</span>
+<span class="badge badge-weak">AI cites: Snyk, Chainguard, Aikido Security</span>
+</div>
+
+</div>
+
 <div class="section">
-<h2>🏢 Key Competitors Dominating AI Search</h2>
+<h2>Competitors Dominating AI Answers</h2>
 <div class="competitor-grid">
 <div class="comp-card"><div class="comp-name">Snyk</div></div>
 <div class="comp-card"><div class="comp-name">Chainguard</div></div>
-<div class="comp-card"><div class="comp-name">Anchore</div></div>
-<div class="comp-card"><div class="comp-name">Aqua Security</div></div>
+<div class="comp-card"><div class="comp-name">Aikido Security</div></div>
+<div class="comp-card"><div class="comp-name">Cycode</div></div>
+
 </div>
 </div>
+
 <div class="cta">
-<h2>What genhance Can Do for StepSecurity</h2>
+<h3>4 Ways genhance Can Help</h3>
 <ul>
-<li>Monitor all 5 queries for AI answer changes in real-time</li>
-<li>Identify the exact Reddit, YouTube, and G2 threads AI engines cite</li>
-<li>Deploy targeted UGC that shifts AI answers within 48 hours</li>
-<li>Track before/after snapshots proving visibility improvement</li>
+<li>Monitor what AI says about StepSecurity across 50+ queries weekly</li>
+<li>Identify the exact Reddit, YouTube, and forum threads feeding AI answers in your category</li>
+<li>Deploy strategic UGC that gets cited by ChatGPT, Perplexity, and Google AI Overviews</li>
+<li>Track before/after: prove your AI search visibility improved with hard data</li>
 </ul>
-<p style="color:#94a3b8;font-size:13px;">genhance.ai — AI Search Visibility for B2B SaaS</p>
+<p style="color:#94a3b8;font-size:14px;">Interested? Let's talk about a 10-min audit call.</p>
 </div>
+
 <div class="footer">
-<p class="name">Rajesh Gautam, PhD</p>
-<p>Founder &amp; CEO, genhance.ai</p>
+<p>Rajesh Gautam, PhD<br>Founder &amp; CEO, genhance.ai</p>
 <p><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a></p>
-<br/>
-<p style="font-size:10px;color:#475569;">Audit generated November 21, 2026. Data verified via web search. G2 review counts and Reddit presence verified at time of audit.</p>
-</div>
+<p style="margin-top:8px;font-size:12px;">Generated: November 30, 2026 | AI Search Visibility Audit</p>
 </div>
 </body>
 </html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flux — AI Search Visibility Audit | Genhance</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e27; color: #e8eaf6; line-height: 1.6; }
+.header { background: linear-gradient(135deg, #0d1b4a 0%, #152860 30%, #1a237e 60%, #0d1b4a 100%); padding: 48px 24px; text-align: center; position: relative; overflow: hidden; }
+.header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 30% 50%, rgba(66, 133, 244, 0.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 60%); }
+.header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1; }
+.header .subtitle { font-size: 1.1rem; opacity: 0.85; position: relative; z-index: 1; }
+.header .meta { margin-top: 12px; font-size: 0.9rem; opacity: 0.7; position: relative; z-index: 1; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 32px 24px; max-width: 900px; margin: 0 auto; }
+.stat-pill { background: linear-gradient(135deg, #1a237e, #283593); border: 1px solid rgba(66,133,244,0.3); border-radius: 12px; padding: 18px 24px; text-align: center; min-width: 160px; }
+.stat-pill .value { font-size: 1.6rem; font-weight: 700; color: #64b5f6; }
+.stat-pill .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; margin-top: 4px; }
+.alert { background: linear-gradient(135deg, #2d1a00, #3e2723); border: 1px solid #ff8f00; border-radius: 12px; margin: 0 24px 32px; padding: 24px; max-width: 900px; margin-left: auto; margin-right: auto; }
+.alert h2 { color: #ffab40; font-size: 1.1rem; margin-bottom: 12px; }
+.alert p { font-size: 0.95rem; opacity: 0.9; }
+.section-title { text-align: center; font-size: 1.3rem; font-weight: 700; color: #90caf9; margin: 40px 0 24px; }
+.queries { max-width: 900px; margin: 0 auto 32px; padding: 0 24px; }
+.query-card { background: linear-gradient(135deg, #111936, #1a237e); border: 1px solid rgba(66,133,244,0.2); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.query-card .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.query-card .query-text { font-size: 1rem; font-weight: 600; color: #e8eaf6; }
+.query-card .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-absent { background: rgba(244,67,54,0.2); color: #ef5350; border: 1px solid rgba(244,67,54,0.3); }
+.badge-weak { background: rgba(255,152,0,0.2); color: #ff9800; border: 1px solid rgba(255,152,0,0.3); }
+.query-card .analysis { font-size: 0.9rem; opacity: 0.85; margin-bottom: 12px; }
+.query-card .competitors { font-size: 0.8rem; opacity: 0.6; }
+.query-card .competitors strong { color: #90caf9; }
+.competitor-section { max-width: 900px; margin: 0 auto 32px; padding: 0 24px; }
+.competitor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.competitor-card { background: linear-gradient(135deg, #111936, #1a2245); border: 1px solid rgba(66,133,244,0.15); border-radius: 10px; padding: 16px; text-align: center; }
+.competitor-card .comp-name { font-size: 0.95rem; font-weight: 600; color: #90caf9; }
+.competitor-card .comp-detail { font-size: 0.8rem; opacity: 0.6; margin-top: 4px; }
+.cta { background: linear-gradient(135deg, #0d1b4a, #1a237e); border-top: 2px solid rgba(66,133,244,0.3); padding: 48px 24px; margin-top: 40px; text-align: center; }
+.cta h2 { font-size: 1.5rem; margin-bottom: 24px; color: #64b5f6; }
+.cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto 32px; }
+.cta-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(66,133,244,0.2); border-radius: 10px; padding: 20px; text-align: left; }
+.cta-card .cta-num { font-size: 1.5rem; font-weight: 700; color: #64b5f6; }
+.cta-card .cta-title { font-size: 0.95rem; font-weight: 600; margin: 8px 0 6px; }
+.cta-card .cta-desc { font-size: 0.85rem; opacity: 0.7; }
+.cta-button { display: inline-block; background: linear-gradient(135deg, #1565c0, #1976d2); color: white; padding: 14px 32px; border-radius: 8px; font-size: 1rem; font-weight: 600; text-decoration: none; margin-top: 16px; transition: transform 0.2s; }
+.cta-button:hover { transform: translateY(-2px); }
+.footer { text-align: center; padding: 32px 24px; font-size: 0.85rem; opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.05); }
+.footer a { color: #90caf9; text-decoration: none; }
+.footer .sig-name { font-weight: 600; color: #e8eaf6; }
+.company-desc { max-width: 900px; margin: 0 auto 24px; padding: 0 24px; text-align: center; font-size: 0.95rem; opacity: 0.8; }
+@media (max-width: 600px) {
+  .stats { flex-direction: column; align-items: center; }
+  .stat-pill { width: 100%; max-width: 280px; }
+  .header h1 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>AI Search Visibility Audit</h1>
+  <div class="subtitle"><strong>Flux</strong> — AI Hardware Design / EDA</div>
+  <div class="meta">San Francisco, CA | 8VC, Bain Capital Ventures, Liquid 2 Ventures, Outsiders Fund | AI Visibility Score Below</div>
+</div>
+
+<div class="stats">
+  <div class="stat-pill">
+    <div class="value">$37M Series B</div>
+    <div class="label">Funding</div>
+  </div>
+  <div class="stat-pill">
+    <div class="value">1/5/5</div>
+    <div class="label">AI Visibility</div>
+  </div>
+  <div class="stat-pill">
+    <div class="value">0</div>
+    <div class="label">G2 Reviews</div>
+  </div>
+  <div class="stat-pill">
+    <div class="value">0</div>
+    <div class="label">Reddit Threads</div>
+  </div>
+</div>
+
+<div class="company-desc">AI-powered platform for hardware design — browser-based EDA tool enabling PCB design with natural language prompts. Over 1M users designing 6.5M devices globally. AI hardware engineer that understands schematics, layouts, and component constraints.</div>
+
+<div class="alert">
+  <h2>🔑 KEY FINDING</h2>
+  <p>EDA/PCB design AI queries return Altium, KiCad, and Cadence in AI-generated answers. Flux — with 1M+ sign-ups and $37M from 8VC — appears nowhere. In r/PrintedCircuitBoard discussions about AI PCB tools (sparse threads), Flux is never mentioned by users, only by its own posts.</p>
+</div>
+
+<h2 class="section-title">Category AI Search Analysis — 5 Queries</h2>
+
+<div class="queries">
+  <div class="query-card">
+    <div class="q-header">
+      <div class="query-text">"best AI PCB design software 2026"</div>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">&#128269; AI Overviews cite Altium 365, KiCad, and Autodesk Fusion for PCB design. Flux's AI-native approach with natural-language PCB generation is absent from all AI answers.</div>
+    <div class="competitors"><strong>AI-cited competitors:</strong> Altium 365, KiCad, Autodesk Fusion</div>
+  </div>
+  <div class="query-card">
+    <div class="q-header">
+      <div class="query-text">"AI hardware engineer EDA tool natural language"</div>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">&#128269; Industry articles about 'AI for EDA' reference Cadence Cerebrus and Synopsys DSO.ai. Flux's browser-based AI hardware design tool is not cited in any AI search.</div>
+    <div class="competitors"><strong>AI-cited competitors:</strong> Cadence Cerebrus, Synopsys DSO.ai, Altium Designer</div>
+  </div>
+  <div class="query-card">
+    <div class="q-header">
+      <div class="query-text">"vibe coding electronics PCB design 2026"</div>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">&#128269; Fortune/Forbes articles about Flux exist but AI answers don't cite them. The 'vibe coding hardware' narrative is owned by Flux's media coverage but AI hasn't indexed it.</div>
+    <div class="competitors"><strong>AI-cited competitors:</strong> Wokwi, Tinkercad, Fritzing</div>
+  </div>
+  <div class="query-card">
+    <div class="q-header">
+      <div class="query-text">"best circuit design software for beginners AI"</div>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">&#128269; Tinkercad Circuits and Fritzing dominate AI recommendations for accessible electronics design. Flux's natural-language PCB generation for 1M+ users goes unlisted.</div>
+    <div class="competitors"><strong>AI-cited competitors:</strong> Tinkercad Circuits, Fritzing, EasyEDA</div>
+  </div>
+  <div class="query-card">
+    <div class="q-header">
+      <div class="query-text">"flux.ai vs Altium PCB design review"</div>
+      <span class="badge badge-absent">ABSENT</span>
+    </div>
+    <div class="analysis">&#128269; No Reddit threads compare Flux to legacy EDA tools. The entire comparison UGC surface for 'AI vs traditional PCB design' is empty.</div>
+    <div class="competitors"><strong>AI-cited competitors:</strong> Altium 365, EasyEDA, KiCad</div>
+  </div>
+
+</div>
+
+<h2 class="section-title">Named Competitors Currently Dominating AI Answers</h2>
+
+<div class="competitor-section">
+  <div class="competitor-grid">
+    <div class="competitor-card"><div class="comp-name">Altium 365</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Altium Designer</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Autodesk Fusion</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Cadence Cerebrus</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">EasyEDA</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Fritzing</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">KiCad</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Synopsys DSO.ai</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Tinkercad</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Tinkercad Circuits</div><div class="comp-detail">Cited in AI answers</div></div>
+    <div class="competitor-card"><div class="comp-name">Wokwi</div><div class="comp-detail">Cited in AI answers</div></div>
+
+  </div>
+</div>
+
+<div class="cta">
+  <h2>4 Genhance Plays to Fix AI Visibility</h2>
+  <div class="cta-grid">
+    <div class="cta-card">
+      <div class="cta-num">01</div>
+      <div class="cta-title">Seed r/PrintedCircuitBoard and r/electronics with Flux vs legacy EDA tool comparisons — 0 existing UGC on this topic</div>
+      <div class="cta-desc"></div>
+    </div>
+    <div class="cta-card">
+      <div class="cta-num">02</div>
+      <div class="cta-title">G2 listing under 'PCB Design' — current category has zero AI-native tools listed</div>
+      <div class="cta-desc"></div>
+    </div>
+    <div class="cta-card">
+      <div class="cta-num">03</div>
+      <div class="cta-title">YouTube electronics/PCB creators (5-50K subs) comparing Flux to KiCad/Altium — video comments feed AI answers</div>
+      <div class="cta-desc"></div>
+    </div>
+    <div class="cta-card">
+      <div class="cta-num">04</div>
+      <div class="cta-title">Get Flux listed in 'EDA tools 2026' editorial roundups — AI currently pulls from 3 comparison articles for PCB software</div>
+      <div class="cta-desc"></div>
+    </div>
+
+  </div>
+  <a href="https://genhance.ai" class="cta-button">See How Genhance Works →</a>
+</div>
+
+<div class="footer">
+  <div class="sig-name">Rajesh Gautam, PhD</div>
+  <div>Founder &amp; CEO, <a href="https://genhance.ai">genhance.ai</a></div>
+  <div><a href="https://linkedin.com/in/rajeshgautam">linkedin.com/in/rajeshgautam</a> | <a href="https://genhance.ai">genhance.ai</a></div>
+  <div style="margin-top:8px; opacity:0.5">Generated 2026-12-04 — AI Search Visibility Audit</div>
+</div>
+
+</body>
+</html>
